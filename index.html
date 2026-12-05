@@ -37,6 +37,9 @@
       40% { transform: scale(1); }
     }
   </style>
+<link rel="manifest" href="./manifest.json">
+  <meta name="theme-color" content="#4A7C59">
+  <link rel="apple-touch-icon" href="https://cdn-icons-png.flaticon.com/512/4712/4712109.png">
 </head>
 <body class="h-screen flex flex-col max-w-md mx-auto bg-[#FAF8F5] shadow-xl border-x border-[#EAE5DC]">
 
@@ -658,6 +661,13 @@
       if (id === 'breath-modal' && breathInterval) {
         clearInterval(breathInterval);
       }
+    }
+  </script>
+<script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js');
+      });
     }
   </script>
 </body>
